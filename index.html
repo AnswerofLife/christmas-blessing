@@ -421,7 +421,7 @@
 
   /* personalised opening from ?to= / ?from= */
   var params = new URLSearchParams(window.location.search);
-  var toName = clean(params.get("to")), fromName = clean(params.get("from")), msgText = clean(params.get("msg"),120) || (BLESSINGS[+params.get("b")] ? BLESSINGS[+params.get("b")].t : "");
+  function decP(v){try{return decodeURIComponent(escape(atob(v.replace(/-/g,"+").replace(/_/g,"/"))))}catch(e){return ""}} var toName = clean(params.get("to")||decP(params.get("t")||"")), fromName = clean(params.get("from")||decP(params.get("f")||"")), msgText = clean(params.get("msg"),120) || (BLESSINGS[+params.get("b")] ? BLESSINGS[+params.get("b")].t : "");
   function clean(v,n){ return (v || "").replace(/\s+/g," ").trim().slice(0,n||12); }
 
   var opened = false, lit = 0, current = "", soundOn = true, audioCtx = null;
@@ -435,7 +435,7 @@
       ? "給" + toName + "的聖誕驚喜｜點一下星星吧"
       : "我為你準備了一份聖誕驚喜｜點一下星星吧";
   }
-  applyNames();
+  applyNames(); if(toName)toInput.value=toName; if(fromName)fromInput.value=fromName;
   pickText.textContent = "「" + BLESSINGS[pickIdx].t + "」"; pickText.dataset.idx = pickIdx;
 
   /* ---------- gentle chimes ---------- */
@@ -647,7 +647,7 @@
   $("previewOpenBtn").addEventListener("click", function(){
     if (!made) return;
     toName = made.to; fromName = made.from;
-    applyNames();
+    applyNames(); if(toName)toInput.value=toName; if(fromName)fromInput.value=fromName;
     opened = false;
     giftBtn.classList.remove("opened");
     giftBtn.setAttribute("aria-label", "點一下禮物盒，拆開聖誕驚喜");
@@ -796,5 +796,5 @@
 })();
 </script>
 
-<div class="share-box"><p style="color:#ffe9a8">最後一步：分享給朋友</p><button onclick="shareTo('line')" style="margin:6px;padding:16px 34px;font-size:18px;border-radius:999px;background:#06c755;color:#fff;border:0;font-weight:bold">LINE 分享</button><button onclick="shareTo('fb')" style="margin:6px;padding:12px 20px;border-radius:999px;background:#1877f2;color:#fff;border:0;font-weight:bold">Facebook 分享</button><button onclick="shareTo('more')" style="margin:6px;padding:12px 20px;border-radius:999px;background:linear-gradient(45deg,#feda75,#d62976,#962fbf);color:#fff;border:0;font-weight:bold">IG／更多分享</button></div><script>function shareUrl(){var to=document.getElementById('toInput')?.value.trim()||new URLSearchParams(location.search).get('to')||'';var from=document.getElementById('fromInput')?.value.trim()||new URLSearchParams(location.search).get('from')||'';var u=new URL('https://answeroflife.github.io/christmas-blessing/');if(to)u.searchParams.set('to',to);if(from)u.searchParams.set('from',from);var b=document.getElementById('pickText')?.dataset.idx;if(b!==undefined&&b!=='')u.searchParams.set('b',b);return u.toString()}function shareTo(t){var url=shareUrl();var text='我為你準備了一份聖誕驚喜，點一下星星吧 '+url;if(t=='line')window.open('https://line.me/R/msg/text/?'+encodeURIComponent(text));else if(t=='fb')window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url));else if(navigator.share)navigator.share({title:'聖誕驚喜',text:text,url:url});else navigator.clipboard.writeText(text).then(()=>alert('連結已複製，貼到 IG 分享吧'))}</script></body>
+<div class="share-box"><p style="color:#ffe9a8">最後一步：分享給朋友</p><button onclick="shareTo('line')" style="margin:6px;padding:16px 34px;font-size:18px;border-radius:999px;background:#06c755;color:#fff;border:0;font-weight:bold">LINE 分享</button><button onclick="shareTo('fb')" style="margin:6px;padding:12px 20px;border-radius:999px;background:#1877f2;color:#fff;border:0;font-weight:bold">Facebook 分享</button><button onclick="shareTo('more')" style="margin:6px;padding:12px 20px;border-radius:999px;background:linear-gradient(45deg,#feda75,#d62976,#962fbf);color:#fff;border:0;font-weight:bold">IG／更多分享</button></div><script>function shareUrl(){function enc(v){return btoa(unescape(encodeURIComponent(v))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}function dec(v){try{return decodeURIComponent(escape(atob(v.replace(/-/g,'+').replace(/_/g,'/'))))}catch(e){return v}}var to=document.getElementById('toInput')?.value.trim()||new URLSearchParams(location.search).get('to')||'';var from=document.getElementById('fromInput')?.value.trim()||new URLSearchParams(location.search).get('from')||'';var u=new URL('https://answeroflife.github.io/christmas-blessing/');if(to)u.searchParams.set('t',enc(to));if(from)u.searchParams.set('f',enc(from));var b=document.getElementById('pickText')?.dataset.idx;if(b!==undefined&&b!=='')u.searchParams.set('b',b);return u.toString()}function shareTo(t){var url=shareUrl();var text='我為你準備了一份聖誕驚喜，點一下星星吧 '+url;if(t=='line')window.open('https://line.me/R/msg/text/?'+encodeURIComponent(text));else if(t=='fb')window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url));else if(navigator.share)navigator.share({title:'聖誕驚喜',text:text,url:url});else navigator.clipboard.writeText(text).then(()=>alert('連結已複製，貼到 IG 分享吧'))}</script></body>
 </html>
