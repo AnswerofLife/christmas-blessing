@@ -191,7 +191,7 @@
   .preview-wrap{display:none;margin-top:8px}
   .preview-wrap.show{display:block;animation:pop .55s cubic-bezier(.34,1.4,.64,1)}
   .preview-card{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(242,201,109,.4);
-    padding:34px 26px 40px;text-align:center;aspect-ratio:4/3.8;max-width:430px;margin:0 auto;
+    padding:34px 26px 28px;text-align:center;min-height:430px;max-width:430px;margin:0 auto;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     background:
       radial-gradient(3px 3px at 14% 18%,#fff 60%,transparent 62%),
@@ -212,7 +212,7 @@
   .preview-card .p-blessing{margin:20px 0 0;font-family:"Noto Serif TC",serif;font-weight:700;
     font-size:clamp(20px,5.6vw,26px);line-height:1.75}
   .preview-card .p-from{margin:20px 0 0;color:var(--muted);font-size:14.5px}
-  .preview-card .p-brand{position:absolute;left:0;right:0;bottom:16px;margin:0;
+  .preview-card .p-brand{position:static;margin:22px 0 0;
     font-size:11.5px;letter-spacing:.28em;text-indent:.28em;color:rgba(183,195,218,.75)}
   .preview-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
   .preview-actions button{min-height:50px;padding:12px 20px;border-radius:999px;cursor:pointer;
@@ -421,8 +421,8 @@
 
   /* personalised opening from ?to= / ?from= */
   var params = new URLSearchParams(window.location.search);
-  var toName = clean(params.get("to")), fromName = clean(params.get("from")), msgText = clean(params.get("msg"));
-  function clean(v){ return (v || "").replace(/\s+/g," ").trim().slice(0,12); }
+  var toName = clean(params.get("to")), fromName = clean(params.get("from")), msgText = clean(params.get("msg"),120);
+  function clean(v,n){ return (v || "").replace(/\s+/g," ").trim().slice(0,n||12); }
 
   var opened = false, lit = 0, current = "", soundOn = true, audioCtx = null;
   var pickIdx = Math.floor(Math.random() * BLESSINGS.length);
@@ -558,7 +558,7 @@
   });
 
   function celebrate(){
-    finale.textContent = msgText ? "「"+msgText+"」" : (toName ? toName + "，" : "") +
+    finale.textContent = msgText ? (toName?toName+"，":"")+"「"+msgText+"」"+(fromName?" —— "+fromName:"") : (toName ? toName + "，" : "") +
       "今晚的星星都為你亮起來了。願你的日子像星星遇見夜空，慢慢亮起來。聖誕快樂。";
     finale.classList.add("show");
     [523.25,659.25,783.99,1046.5,783.99,1046.5,1318.51,1567.98].forEach(function(f,i){
